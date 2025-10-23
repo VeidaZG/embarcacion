@@ -1,0 +1,89 @@
+class Embarcacion:
+    def __init__(self):
+        print("Se ha creado una embarcación")
+        self.matricula = ""
+        self.nombre = ""
+        self.eslora = 0.0
+        self.manga = 0.0
+        self.anio_construccion = 0
+
+    def solicitar(self):
+        self.matricula = input("Matrícula: ")
+        self.nombre = input("Nombre: ")
+        self.eslora = float(input("Eslora: "))
+        self.manga = float(input("Manga: "))
+        self.anio_construccion = int(input("Año de construcción: "))
+
+    def navegar(self):
+        print(f"{self.nombre} está navegando")
+
+    def atracar(self):
+        print(f"{self.nombre} ha atracado")
+
+    def __del__(self):
+        print("Se destruyó la embarcación")
+
+
+# velero
+class Velero(Embarcacion):
+    def __init__(self):
+        super().__init__()
+        print("Se ha creado un Velero")
+        self.numero_mastiles = 0
+        self.tipo_vela = ""
+
+    def solicitar(self):
+        super().solicitar()
+        self.numero_mastiles = int(input("Número de mástiles: "))
+        self.tipo_vela = input("Tipo de vela: ")
+
+    def izar_velas(self):
+        print(f"{self.nombre} está izando las velas")
+
+    def __del__(self):
+        print("Se destruyó el Velero")
+
+
+# yate 
+class Yate(Embarcacion):
+    def __init__(self):
+        super().__init__()
+        print("Se ha creado un Yate")
+        self.numero_camarotes = 0
+        self.potencia_motor = 0.0
+        self.tiene_helipuerto = False
+
+    def solicitar(self):
+        super().solicitar()
+        self.numero_camarotes = int(input("Número de camarotes: "))
+        self.potencia_motor = float(input("Potencia del motor (HP): "))
+        tiene = input("¿Tiene helipuerto? (s/n): ").lower()
+        self.tiene_helipuerto = (tiene == "s")
+
+    def activar_motor(self):
+        print(f"{self.nombre} encendió su motor")
+
+    def __del__(self):
+        print("Se destruyó el Yate")
+
+
+# lancha
+class Lancha(Embarcacion):
+    def __init__(self):
+        super().__init__()
+        print("Se ha creado una Lancha")
+        self.capacidad_pasajeros = 0
+        self.tipo_casco = ""
+        self.velocidad_maxima = 0.0
+
+    def solicitar(self):
+        super().solicitar()
+        self.capacidad_pasajeros = int(input("Capacidad de pasajeros: "))
+        self.tipo_casco = input("Tipo de casco: ")
+        self.velocidad_maxima = float(input("Velocidad máxima: "))
+
+    def acelerar(self):
+        print(f"{self.nombre} está acelerando")
+
+    def __del__(self):
+        print("Se destruyó la Lancha")

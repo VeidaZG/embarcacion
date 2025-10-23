@@ -1,0 +1,127 @@
+#include <iostream>
+using namespace std;
+
+class Embarcacion {
+public:
+    string matricula;
+    string nombre;
+    double eslora;
+    double manga;
+    int anioConstruccion;
+
+    Embarcacion() {
+        cout << "born embarcacion\n";
+    }
+
+    void solicitar() {
+        cout << "Matricula: ";
+        cin >> matricula;
+        cout << "Nombre: ";
+        cin >> nombre;
+        cout << "Eslora: ";
+        cin >> eslora;
+        cout << "Manga: ";
+        cin >> manga;
+        cout << "Año de construccion: ";
+        cin >> anioConstruccion;
+    }
+
+    void navegar() {
+        cout << nombre << " está navegando\n";
+    }
+
+    void atracar() {
+        cout << nombre << " ha atracado\n";
+    }
+
+    ~Embarcacion() {
+        cout << "de4d embarcacion\n";
+    }
+};
+
+// velero
+class Velero : public Embarcacion {
+public:
+    int numeroMastiles;
+    string tipoVela;
+
+    Velero() {
+        cout << "born Velero\n";
+    }
+
+    void solicitar() {
+        Embarcacion::solicitar();
+        cout << "Número de mástiles: ";
+        cin >> numeroMastiles;
+        cout << "Tipo de vela: ";
+        cin >> tipoVela;
+    }
+
+    void izarVelas() {
+        cout << nombre << " está izando las velas\n";
+    }
+
+    ~Velero() {
+        cout << "de4d Velero\n";
+    }
+};
+
+// yate
+class Yate : public Embarcacion {
+public:
+    int numeroCamarotes;
+    double potenciaMotor;
+    bool tieneHelipuerto;
+
+    Yate() {
+        cout << "born Yate\n";
+    }
+
+    void solicitar() {
+        Embarcacion::solicitar();
+        cout << "num de camarotes: ";
+        cin >> numeroCamarotes;
+        cout << "Potencia del motor: ";
+        cin >> potenciaMotor;
+        cout << "tiene helipuerto? 1=Sí  0=No: ";
+        cin >> tieneHelipuerto;
+    }
+
+    void activarMotor() {
+        cout << nombre << " encendió su motor\n";
+    }
+
+    ~Yate() {
+        cout << "de4d Yate\n";
+    }
+};
+
+// lancha 
+class Lancha : public Embarcacion {
+public:
+    int capacidadPasajeros;
+    string tipoCasco;
+    double velocidadMaxima;
+
+    Lancha() {
+        cout << "born Lancha\n";
+    }
+
+    void solicitar() {
+        Embarcacion::solicitar();
+        cout << "Capacidad de pasajeros: ";
+        cin >> capacidadPasajeros;
+        cout << "Tipo de casco: ";
+        cin >> tipoCasco;
+        cout << "Velocidad máxima: ";
+        cin >> velocidadMaxima;
+    }
+
+    void acelerar() {
+        cout << nombre << " está acelerando\n";
+    }
+
+    ~Lancha() {
+        cout << "de4d Lancha\n";
+    }
+};
